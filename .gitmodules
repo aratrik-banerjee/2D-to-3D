@@ -1,0 +1,6 @@
+[submodule "content/lightweight-human-pose-estimation.pytorch"]
+	path = content/lightweight-human-pose-estimation.pytorch
+	url = https://github.com/Daniil-Osokin/lightweight-human-pose-estimation.pytorch.git
+[submodule "content/pifuhd"]
+	path = content/pifuhd
+	url = https://github.com/facebookresearch/pifuhd.git

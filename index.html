@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Video Generator</title>
+</head>
+<body>
+    <h1>3D Video Generator</h1>
+    <input type="file" id="fileInput" accept="image/*">
+    <button onclick="generate3DVideo()">Generate 3D Video</button>
+    <video id="outputVideo" controls></video>
+
+    <script>
+        async function generate3DVideo() {
+            const fileInput = document.getElementById('fileInput');
+            const outputVideo = document.getElementById('outputVideo');
+
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('Please select a file.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/generate_3d_video', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    outputVideo.src = data.video_path;
+                    outputVideo.play();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
